@@ -61,6 +61,58 @@ a {color:#8a3b12;font-weight:bold;text-decoration:underline;overflow-wrap:anywhe
 <button type="submit">Send my letter</button>
 <p class="hint">Your email address and letter are for private correspondence, not public display. A private recovery copy is retained on the server.</p>
 </form>
+
+
+<div id="letter-confirmation" hidden>
+    <h2>You've got mail. Well, I do.</h2>
+
+    <p>Thank you for writing. Your letter has been sent.</p>
+
+    <p>I'll write back.</p>
+
+    <p><i>Here's to improbable encounters.</i></p>
+
+    <p><a href="/date-me/">Return to the document</a></p>
+</div>
+
+<script>
+(function () {
+    const params = new URLSearchParams(window.location.search);
+
+    if (params.get('sent') !== '1') return;
+
+    const confirmation = 
+document.getElementById('letter-confirmation');
+    const form = confirmation.previousElementSibling;
+
+    if (form && form.tagName === 'FORM') {
+        form.hidden = true;
+    }
+
+    confirmation.hidden = false;
+})();
+</script>
+
+<style>
+#letter-confirmation {
+    margin: 1.5rem 0;
+    padding: 1.5rem;
+    border: 1px solid #cbb8a5;
+    background: #f5efe5;
+    text-align: center;
+}
+
+#letter-confirmation h2 {
+    color: #790d0d;
+    margin-top: 0;
+}
+
+[hidden] {
+    display: none !important;
+}
+</style>
+
+
 <p id="letter-sent" role="status" hidden>Thank you. Your letter has been sent.</p><script>document.getElementById('form_started').value=Date.now();if(new URLSearchParams(location.search).get('sent')==='1'){document.getElementById('letter-sent').hidden=false;document.querySelector('.letter-form').hidden=true;}</script></section>
 </main>
 </body>
