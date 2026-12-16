@@ -11,3 +11,21 @@
 .identity-city,.county-label{font:12px/1.2 Arial,sans-serif;margin-top:5px}
 .identity-county svg{display:block;width:100%;height:100px;margin:auto}
 @media print{.identity-portrait .photo,.identity-county svg{height:72pt}.ward-number{font-size:30pt}}
+
+/* Final county alignment */
+.identity-panel{align-items:start}
+.identity-center{
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding-top:7px;
+}
+.identity-city{margin-top:auto;padding-top:5px}
+.identity-county svg{
+    width:100%;
+    height:76px;
+    margin:0 auto;
+}
+.county-label{margin-top:5px}
+.identity-portrait .photo{height:100px}
