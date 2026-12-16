@@ -29,3 +29,53 @@
 }
 .county-label{margin-top:5px}
 .identity-portrait .photo{height:100px}
+/* Expanded identity panel */
+.identity-panel {
+    align-items: stretch;
+    min-height: 135px;
+}
+.identity-portrait {
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+}
+.identity-portrait .photo {
+    width: 100%;
+    height: 135px;
+    max-height: none;
+    object-fit: contain;
+}
+.identity-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    height: auto;
+    padding: 0;
+}
+.ward-label {
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+.ward-number {
+    font-size: 64px;
+    line-height: 1.05;
+}
+.identity-city {
+    margin-top: auto;
+    padding-top: 5px;
+}
+.identity-county {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.identity-county svg {
+    width: 100%;
+    height: 110px;
+    margin: auto;
+}
+.county-label {
+    margin-top: auto;
+    padding-top: 5px;
+}
