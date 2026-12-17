@@ -12,3 +12,13 @@ if(!click){
     s.setAttribute('preserveAspectRatio','xMidYMid meet');
 }
 const path=document.createElementNS(ns,'path');path.setAttribute('d',rings.map(r=>'M'+r.map(p=>p.join(',')).join('L')+'Z').join(' '));path.setAttribute('fill','#eee');path.setAttribute('stroke','#222');path.setAttribute('fill-rule','evenodd');s.append(path);if(dot&&/^\d+(?:\.\d+)?,\d+(?:\.\d+)?$/.test(dot)){const [x,y]=dot.split(',').map(Number);const c=document.createElementNS(ns,'circle');c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r',4);c.setAttribute('fill','#222');s.append(c)}if(click){s.style.cursor='crosshair';s.addEventListener('click',e=>{const pt=s.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const q=pt.matrixTransform(s.getScreenCTM().inverse());if(path.isPointInFill(q))click(q.x.toFixed(1)+','+q.y.toFixed(1));});}return s;}
+
+function countyContains(county,dot){
+  if(!Object.hasOwn(COUNTIES,county)||!/^\d+(?:\.\d+)?,\d+(?:\.\d+)?$/.test(dot||''))return false;
+  const [x,y]=dot.split(',').map(Number);let inside=false;
+  for(const ring of COUNTIES[county])for(let i=0,j=ring.length-1;i<ring.length;j=i++){
+    const [a,b]=ring[j],[c,d]=ring[i];
+    if((b>y)!==(d>y)&&x<(c-a)*(y-b)/(d-b)+a)inside=!inside;
+  }
+  return inside;
+}
