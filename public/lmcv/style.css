@@ -87,3 +87,10 @@
     object-fit: cover;
     object-position: center 30%;
 }
+
+/* Independent third-party interviews; keep legible in black-and-white print. */
+.candidate-interviews,.interview-note{margin:0 0 9px;font:12px/1.4 Arial,sans-serif}
++.interview-link{display:block;color:#25465b;font-weight:bold;text-decoration:underline;text-underline-offset:2px}
++.interview-note{color:#555;font-style:italic}
++@media print{.candidate-interviews,.interview-note{margin-bottom:5px;font-size:9pt}.interview-link,.interview-note{color:#000}}
++
